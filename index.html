@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#e9bf6b" />
+  <meta name="description" content="A mobile-first prototype for practising healthier arguments, inspired by For the Sake of Argument's public resources." />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="favicon-32.png" type="image/png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="The Clutch" />
+  <meta property="og:title" content="For the Sake of Argument – The Clutch" />
+  <meta property="og:description" content="Pause, choose your move, and reconnect." />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="styles.css" />
+  <title>For the Sake of Argument – The Clutch</title>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="mark">FSA</div>
+        <div>
+          <div class="eyebrow">FOR THE SAKE OF ARGUMENT</div>
+          <h1>Argue better.</h1>
+        </div>
+      </div>
+      <button class="icon-btn" id="resetBtn" aria-label="Reset current session" title="Reset session">↺</button>
+    </header>
+
+    <main id="app" class="content">
+      <section class="hero card hero-brand">
+        <div class="brand-banner">
+          <div class="bubble-mark" aria-hidden="true">
+            <svg viewBox="0 0 220 180" role="img">
+              <path d="M58 129c-20-16-35-36-35-61 0-48 43-81 89-81 46 0 80 28 80 73 0 40-31 69-73 69H83l-36 28 11-28z"></path>
+              <path d="M115 23c48 0 86 28 86 73 0 20-7 37-20 51-13 13-31 22-52 26l-5 31-31-22H75c-12 0-23-1-33-4"></path>
+            </svg>
+          </div>
+          <div>
+            <p class="eyebrow">FOR THE SAKE OF ARGUMENT</p>
+            <h1 class="brand-title">Stories for the Sake of Argument</h1>
+            <p class="brand-sub">The Clutch</p>
+          </div>
+        </div>
+        <div class="hero-top">
+          <div class="hero-copy">
+            <p class="kicker">Healthy disagreement in your pocket</p>
+            <h2>What do you need right now?</h2>
+            <p>A practical pocket guide for healthier disagreement. Use The Clutch to pause an automatic reaction, choose a better conversational move, and reconnect deliberately.</p>
+          </div>
+          <div class="founder-stack" aria-label="Founders">
+            <figure class="founder-card abi">
+              <img src="abi.png" alt="Abi Dauber Sterne" />
+              <figcaption><strong>Abi Dauber Sterne</strong><span>Co-Director</span></figcaption>
+            </figure>
+            <figure class="founder-card robbie">
+              <img src="robbie_clean.png" alt="Robbie Gringras" class="portrait-round" />
+              <figcaption><strong>Robbie Gringras</strong><span>Co-Director</span></figcaption>
+            </figure>
+          </div>
+        </div>
+        <div class="cover-feature">
+          <img src="book_cover.png" alt="Stories for the Sake of Argument book cover" class="cover-thumb" />
+          <div>
+            <p class="kicker">FROM THE BOOK</p>
+            <p class="cover-copy">Twenty-four short stories designed to start healthy arguments with family, friends and community.</p>
+          </div>
+        </div>
+        <button class="clutch-home" data-go="clutch" aria-label="Open The Clutch">
+          <div class="clutch-home-copy">
+            <span class="clutch-home-kicker">THE CLUTCH</span>
+            <strong>Pause · choose · reconnect</strong>
+            <small>Disengage from the automatic reaction, shift to the move you need, then go back in deliberately.</small>
+          </div>
+          <div class="clutch-home-mini" aria-hidden="true">
+            <span class="mini-track mini-v"></span>
+            <span class="mini-track mini-h"></span>
+            <span class="mini-knob"></span>
+          </div>
+        </button>
+        <div class="home-grid">
+          <button class="home-action before" data-go="before"><span>Before</span><small>Get ready to argue</small></button>
+          <button class="home-action during" data-go="during"><span>During</span><small>Help me get unstuck</small></button>
+          <button class="home-action practise" data-go="practise"><span>Practise</span><small>Try an argument</small></button>
+          <button class="home-action after" data-go="after"><span>After</span><small>How did it go?</small></button>
+        </div>
+      </section>
+
+      <section id="before" class="screen">
+        <div class="section-head">
+          <button class="back" data-go="home">← Home</button>
+          <span class="section-tag">BEFORE</span>
+        </div>
+        <div class="card">
+          <h2>Am I ready to argue?</h2>
+          <p class="muted">A prototype gut-check based on FSA's public readiness resource. The wording below is deliberately paraphrased for this prototype.</p>
+          <div id="readinessQuestions" class="check-stack"></div>
+          <div class="scorebox" id="readinessScore">Answer the questions to get a steer.</div>
+        </div>
+
+        <div class="card">
+          <h2>What kind of argument is this?</h2>
+          <p>Start with the outcome you actually need.</p>
+          <div class="choice-stack">
+            <button class="choice" data-type="debate"><strong>I need to persuade</strong><span>There is a position to defend or test.</span></button>
+            <button class="choice" data-type="negotiation"><strong>We need a decision</strong><span>We need an agreement, trade-off or next step.</span></button>
+            <button class="choice" data-type="healthy"><strong>I want to understand and grow</strong><span>The conversation itself can change what each of us sees.</span></button>
+          </div>
+          <div id="typeResult" class="result hidden"></div>
+        </div>
+
+        <div class="card">
+          <h2>Set an intention</h2>
+          <p>Pick one intention to keep at the top of the conversation.</p>
+          <div id="intentions" class="chip-grid"></div>
+          <div id="intentionResult" class="result hidden"></div>
+        </div>
+      </section>
+
+
+      <section id="clutch" class="screen">
+        <div class="section-head">
+          <button class="back" data-go="home">← Home</button>
+          <span class="section-tag">THE CLUTCH</span>
+        </div>
+        <div class="card clutch-card clutch-feature-card">
+          <div class="row-between clutch-head">
+            <div>
+              <p class="kicker">DISENGAGE · CHOOSE · RECONNECT</p>
+              <h2>Pause before you move</h2>
+            </div>
+            <button id="feedbackToggle" class="feedback-toggle" type="button" aria-pressed="true">Sound on</button>
+          </div>
+          <p class="muted">Tap the clutch to disengage. While it is in, drag the shifter to the move you need. Tap the clutch again to reconnect. Each gear gives you words you can use immediately.</p>
+
+          <div class="clutch-layout">
+            <div class="clutch-device-wrap">
+              <button id="clutchLever" class="clutch-lever" aria-label="Disengage the clutch" aria-pressed="false">
+                <span class="lever-face">CLUTCH</span>
+                <span id="leverInstruction" class="lever-instruction">Press</span>
+              </button>
+              <div id="clutchDevice" class="clutch-device gear-neutral" aria-live="polite">
+                <div class="gear-label top">Question</div>
+                <div class="gear-label left">Example</div>
+                <div class="gear-label right">Milestone</div>
+                <div class="gear-label bottom">Purpose</div>
+                <div class="track vertical"></div>
+                <div class="track horizontal"></div>
+                <div class="gear-dot top" data-gear="question" aria-hidden="true"></div>
+                <div class="gear-dot left" data-gear="example" aria-hidden="true"></div>
+                <div class="gear-dot right" data-gear="milestone" aria-hidden="true"></div>
+                <div class="gear-dot bottom" data-gear="purpose" aria-hidden="true"></div>
+                <button id="shifter" class="shifter" type="button" aria-label="Gear shifter. Disengage the clutch, then drag." aria-describedby="clutchStatus"></button>
+                <div class="neutral-label">Neutral</div>
+              </div>
+            </div>
+
+            <div class="clutch-copy">
+              <div id="clutchStatus" class="scorebox clutch-status">Clutch engaged. Press it to pause the automatic reaction.</div>
+              <div id="clutchMeaning" class="result clutch-meaning">
+                <strong>Neutral</strong><br>Pause. Breathe. Notice the conversation before deciding your next move.
+              </div>
+
+              <div id="liveScript" class="live-script hidden">
+                <div class="row-between">
+                  <p class="kicker">SAY THIS NOW</p>
+                  <button id="nextClutchScript" class="text-btn" type="button">Another</button>
+                </div>
+                <blockquote id="clutchScriptText"></blockquote>
+                <button id="copyClutchScript" class="secondary full" type="button">Copy words</button>
+              </div>
+
+              <div class="clutch-sequence" aria-label="How the clutch works">
+                <div><span>1</span><strong>Disengage</strong><small>Interrupt the reflex.</small></div>
+                <div><span>2</span><strong>Choose</strong><small>Drag to the useful move.</small></div>
+                <div><span>3</span><strong>Reconnect</strong><small>Go back in intentionally.</small></div>
+              </div>
+            </div>
+          </div>
+          <p class="tiny">Prototype wording. The four gears come from Robbie's clutch concept; the micro-scripts can be replaced with FSA-approved language later.</p>
+        </div>
+      </section>
+
+      <section id="during" class="screen">
+        <div class="section-head">
+          <button class="back" data-go="home">← Home</button>
+          <span class="section-tag">DURING</span>
+        </div>
+        <button class="during-clutch-link" data-go="clutch">
+          <span class="during-clutch-icon" aria-hidden="true">↕</span>
+          <span><strong>Need to pause first?</strong><small>Open The Clutch</small></span>
+          <span aria-hidden="true">→</span>
+        </button>
+
+        <div class="card">
+          <h2>What is happening?</h2>
+          <p>Choose the closest fit. You will get one prompt to try, not a lecture.</p>
+          <div id="stuckChoices" class="choice-stack"></div>
+        </div>
+        <div id="promptCard" class="card prompt-card hidden">
+          <p class="kicker">TRY THIS</p>
+          <h2 id="promptTitle"></h2>
+          <p id="promptText" class="prompt"></p>
+          <div class="prompt-actions">
+            <button id="anotherPrompt" class="secondary">Another prompt</button>
+            <button id="copyPrompt" class="primary">Copy words</button>
+          </div>
+          <p class="tiny">Prototype language inspired by FSA's “5 Prompts for Healthy Arguments” resource; not presented as the official wording.</p>
+        </div>
+      </section>
+
+      <section id="practise" class="screen">
+        <div class="section-head">
+          <button class="back" data-go="home">← Home</button>
+          <span class="section-tag">PRACTISE</span>
+        </div>
+        <div class="card">
+          <div class="row-between">
+            <div>
+              <p class="kicker">ARGUMENT OF THE DAY</p>
+              <h2 id="practiceTitle">A small disagreement</h2>
+            </div>
+            <button class="icon-btn" id="shuffleScenario" aria-label="New scenario">↻</button>
+          </div>
+          <p id="practiceStory"></p>
+          <div class="stance">
+            <label for="stanceRange">Where do you stand?</label>
+            <input id="stanceRange" type="range" min="0" max="100" value="50" />
+            <div class="range-labels"><span>More A</span><span>Unsure</span><span>More B</span></div>
+          </div>
+          <button id="revealQuestions" class="primary full">Reveal discussion questions</button>
+          <div id="practiceQuestions" class="hidden"></div>
+        </div>
+
+        <div class="card">
+          <h2>Explore FSA's real story collections</h2>
+          <p class="muted">The prototype links to FSA rather than reproducing copyrighted story text.</p>
+          <div id="storyResources" class="resource-list"></div>
+        </div>
+      </section>
+
+      <section id="after" class="screen">
+        <div class="section-head">
+          <button class="back" data-go="home">← Home</button>
+          <span class="section-tag">AFTER</span>
+        </div>
+        <div class="card">
+          <h2>How did it go?</h2>
+          <p>Thirty seconds. This is about noticing what changed, not grading yourself.</p>
+          <div class="reflection">
+            <label>Did you understand the other person better?
+              <input id="understand" type="range" min="0" max="4" value="2" />
+            </label>
+            <label>Did they understand you better?
+              <input id="understood" type="range" min="0" max="4" value="2" />
+            </label>
+            <label>Did you learn something?
+              <input id="learned" type="range" min="0" max="4" value="2" />
+            </label>
+            <label>How connected do you feel now?
+              <input id="connected" type="range" min="0" max="4" value="2" />
+            </label>
+            <label class="textlabel">One thing I want to remember
+              <textarea id="reflectionNote" rows="3" placeholder="Optional"></textarea>
+            </label>
+          </div>
+          <button id="saveReflection" class="primary full">Save reflection</button>
+          <p id="saveStatus" class="tiny"></p>
+        </div>
+
+        <div class="card">
+          <div class="row-between">
+            <h2>My recent arguments</h2>
+            <button id="clearHistory" class="text-btn">Clear</button>
+          </div>
+          <div id="history" class="history"></div>
+        </div>
+      </section>
+
+      <section id="toolkit" class="screen">
+        <div class="section-head">
+          <button class="back" data-go="home">← Home</button>
+          <span class="section-tag">TOOLKIT</span>
+        </div>
+        <div class="card">
+          <h2>The FSA toolkit</h2>
+          <p>Public resources currently available on the For the Sake of Argument website, grouped for a future app rather than by web page type.</p>
+          <div class="filter-row">
+            <button class="filter active" data-filter="all">All</button>
+            <button class="filter" data-filter="core">Core skills</button>
+            <button class="filter" data-filter="story">Stories</button>
+            <button class="filter" data-filter="video">Videos</button>
+          </div>
+          <div id="toolkitResources" class="resource-list"></div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Primary">
+      <button data-go="home" class="nav-active"><span>⌂</span><small>Home</small></button>
+      <button data-go="during"><span>↔</span><small>During</small></button>
+      <button data-go="practise"><span>◉</span><small>Practise</small></button>
+      <button data-go="toolkit"><span>▦</span><small>Toolkit</small></button>
+    </nav>
+
+    <footer>
+      <p>For the Sake of Argument · <a href="privacy.html">Privacy</a> · This app stores reflections only on your device.</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
